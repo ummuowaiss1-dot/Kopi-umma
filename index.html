@@ -1,0 +1,836 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kopi Umma Malang | Your Daily Drinks</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind Custom Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            oat: '#FAF6F0',
+            cream: '#F3ECE1',
+            espresso: '#4A2C2A',
+            cocoa: '#2B1B17',
+            caramel: '#C69C6D',
+            berry: '#D88C9A',
+            berrySoft: '#FDF2F4',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(43, 27, 23, 0.08)',
+            card: '0 4px 20px -4px rgba(74, 44, 42, 0.07)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #2B1B17;
+    }
+    /* Custom scrollbar lembut */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3ECE1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C69C6D;
+      border-radius: 999px;
+    }
+    .glass-nav {
+      background: rgba(250, 246, 240, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Animasi drawer */
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .animate-slide-in {
+      animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-caramel/30 selection:text-cocoa">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="glass-nav sticky top-0 z-40 border-b border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#beranda" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-full bg-espresso text-oat flex items-center justify-center shadow-sm group-hover:bg-cocoa transition">
+          <!-- Icon Cup SVG -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h1a4 4 0 110 8h-1M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4V8zM6 2v2M10 2v2M14 2v2" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-serif font-bold text-lg text-cocoa block">Kopi Umma</span>
+          <span class="text-[11px] font-medium tracking-wide text-espresso/70 uppercase block">Malang • Daily Drinks</span>
+        </div>
+      </a>
+
+      <!-- Nav Links Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-espresso/80">
+        <a href="#menu" class="hover:text-cocoa transition">Menu</a>
+        <a href="#keunggulan" class="hover:text-cocoa transition">Kenapa Kami</a>
+        <a href="#cara-order" class="hover:text-cocoa transition">Cara Order</a>
+      </nav>
+
+      <!-- Action Button -->
+      <div class="flex items-center gap-2">
+        <button
+          onclick="toggleCart(true)"
+          class="relative flex items-center gap-2 bg-cream hover:bg-caramel/25 text-cocoa px-3.5 py-2 rounded-full text-sm font-semibold border border-espresso/10 transition"
+          aria-label="Buka keranjang pesanan"
+        >
+          <svg class="w-4 h-4 text-espresso" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Pesanan</span>
+          <span id="nav-cart-badge" class="bg-espresso text-oat text-[11px] font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="beranda" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <!-- Decorative background blobs -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-caramel/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-40 -left-24 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-berry/15 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Text Content -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream border border-espresso/10 text-xs sm:text-sm font-medium text-espresso mb-5">
+            <span>🤎</span>
+            <span>Bismillah • Freshly made by order & 100% Homemade</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-cocoa leading-[1.12] tracking-tight mb-4">
+            Kopi Umma Malang
+          </h1>
+          <p class="font-serif italic text-xl sm:text-2xl text-caramel font-semibold mb-4">
+            Your Daily Drinks
+          </p>
+
+          <p class="text-espresso/80 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+            Freshly made by order • 100% Homemade • Malang.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <a
+              href="#menu"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-espresso hover:bg-cocoa text-oat font-semibold px-7 py-3.5 rounded-full shadow-soft transition transform hover:-translate-y-0.5"
+            >
+              <span>Lihat Menu</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+
+            <button
+              onclick="openDirectWA()"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-cream text-cocoa border border-espresso/20 font-semibold px-7 py-3.5 rounded-full shadow-sm transition"
+            >
+              <svg class="w-5 h-5 text-emerald-600" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.94 11.94 0 005.83 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.52-8.41zM12.07 21.84h-.01a9.89 9.89 0 01-5.04-1.38l-.36-.21-3.7.97.99-3.61-.23-.37a9.86 9.86 0 01-1.51-5.27c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.9 7c0 5.45-4.44 9.86-9.92 9.86zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+              </svg>
+              <span>Order Now! (Fast Response)</span>
+            </button>
+          </div>
+
+          <!-- Quick Trust Badges -->
+          <div class="mt-8 pt-6 border-t border-espresso/10 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-espresso/75">
+            <span class="flex items-center gap-1.5">📍 Area Malang & Sekitarnya</span>
+            <span class="flex items-center gap-1.5">☕ Kopi, Susu Kurma & Thai Tea</span>
+            <span class="flex items-center gap-1.5">✨ Tanpa Pengawet</span>
+          </div>
+        </div>
+
+        <!-- Visual Showcase Card -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-sm lg:max-w-none">
+            <div class="rounded-3xl bg-cream p-3 shadow-soft border border-espresso/10">
+              <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-espresso via-[#5c3934] to-cocoa p-6 sm:p-8 text-oat relative">
+                <div class="absolute top-3 right-3 bg-caramel text-cocoa text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">
+                  ⭐ Signature Menu
+                </div>
+                <div class="text-center py-4">
+                  <div class="text-6xl mb-4 drop-shadow-md">☕🤎</div>
+                  <h2 class="font-serif text-2xl font-bold mb-1">Kopi Signature Umma</h2>
+                  <p class="text-oat/80 text-sm mb-5">
+                    Thai Tea • Kopi Signature Umma • Susu Kurma • Fruity Americano
+                  </p>
+                  <div class="inline-flex items-center gap-2 bg-oat/15 backdrop-blur-sm border border-oat/20 rounded-full px-4 py-1.5 text-xs font-medium">
+                    <span>Mulai dari</span>
+                    <span class="text-caramel font-bold text-sm">Rp 13.000</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Mini floating badge -->
+            <div class="absolute -bottom-4 -left-2 sm:-left-6 bg-white border border-espresso/10 rounded-2xl px-4 py-2.5 shadow-card flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-cream flex items-center justify-center text-lg">🤎</div>
+              <div class="leading-tight">
+                <p class="text-xs font-bold text-cocoa">100% Made by Order</p>
+                <p class="text-[11px] text-espresso/70">Diseduh fresh tiap pesanan</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MENU SECTION ==================== -->
+  <section id="menu" class="py-14 sm:py-20 bg-white/70 border-y border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold tracking-widest uppercase text-caramel">Katalog Minuman</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mt-1 mb-3">
+          Menu Unggulan Umma
+        </h2>
+        <p class="text-espresso/75 text-sm sm:text-base">
+          Racikan rumahan segar yang dibuat fresh setiap pesanan masuk, siap dikirim ke area Malang.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8 justify-start sm:justify-center">
+        <button data-cat="Semua" class="cat-btn active shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition border border-espresso bg-espresso text-oat">
+          Semua Menu
+        </button>
+        <button data-cat="Kopi" class="cat-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition border border-espresso/15 bg-oat text-espresso hover:bg-cream">
+          ☕ Kopi
+        </button>
+        <button data-cat="Susu Kurma" class="cat-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition border border-espresso/15 bg-oat text-espresso hover:bg-cream">
+          🌴 Susu Kurma
+        </button>
+        <button data-cat="Thai Tea" class="cat-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition border border-espresso/15 bg-oat text-espresso hover:bg-cream">
+          🧋 Thai Tea
+        </button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <!-- Menu items rendered dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== KEUNGGULAN SECTION ==================== -->
+  <section id="keunggulan" class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <span class="text-xs font-bold tracking-widest uppercase text-caramel">Kualitas Rumahan</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mt-1">
+          Kenapa Kopi Umma?
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-3xl p-6 border border-espresso/10 shadow-card">
+          <div class="w-12 h-12 rounded-2xl bg-cream flex items-center justify-center text-2xl mb-4">⏱️</div>
+          <h3 class="font-bold text-cocoa text-base mb-1.5">Freshly Made by Order</h3>
+          <p class="text-sm text-espresso/75 leading-relaxed">
+            Tidak menyetok lama di kulkas. Semua minuman diracik fresh begitu pesanan kamu masuk.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-espresso/10 shadow-card">
+          <div class="w-12 h-12 rounded-2xl bg-berrySoft flex items-center justify-center text-2xl mb-4">🏡</div>
+          <h3 class="font-bold text-cocoa text-base mb-1.5">100% Homemade</h3>
+          <p class="text-sm text-espresso/75 leading-relaxed">
+            Racikan dapur sendiri yang higienis, manis pas, dan tanpa bahan pengawet buatan.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-espresso/10 shadow-card">
+          <div class="w-12 h-12 rounded-2xl bg-cream flex items-center justify-center text-2xl mb-4">✨</div>
+          <h3 class="font-bold text-cocoa text-base mb-1.5">Bahan Pilihan Berkualitas</h3>
+          <p class="text-sm text-espresso/75 leading-relaxed">
+            Menggunakan susu full cream segar, kurma asli, daun teh Thailand, dan kopi pilihan.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-espresso/10 shadow-card">
+          <div class="w-12 h-12 rounded-2xl bg-cream flex items-center justify-center text-2xl mb-4">🛵</div>
+          <h3 class="font-bold text-cocoa text-base mb-1.5">Antar Area Malang</h3>
+          <p class="text-sm text-espresso/75 leading-relaxed">
+            Siap kirim cepat via kurir instan atau ambil langsung di area Malang & sekitarnya.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CARA ORDER SECTION ==================== -->
+  <section id="cara-order" class="py-16 sm:py-20 bg-cream/60 border-t border-espresso/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <span class="text-xs font-bold tracking-widest uppercase text-caramel">Praktis & Cepat</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mt-1">
+          3 Langkah Mudah Memesan
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-6 border border-espresso/10 shadow-card relative">
+          <div class="w-9 h-9 rounded-full bg-espresso text-oat font-bold text-sm flex items-center justify-center mb-4">1</div>
+          <h3 class="font-bold text-cocoa text-lg mb-2">Pilih Menu Favorit</h3>
+          <p class="text-sm text-espresso/75 leading-relaxed">
+            Tambahkan Thai Tea, Kopi Signature Umma, Susu Kurma, atau Fruity Americano ke keranjang pesanan.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-espresso/10 shadow-card relative">
+          <div class="w-9 h-9 rounded-full bg-espresso text-oat font-bold text-sm flex items-center justify-center mb-4">2</div>
+          <h3 class="font-bold text-cocoa text-lg mb-2">Isi Nama & Area Malang</h3>
+          <p class="text-sm text-espresso/75 leading-relaxed">
+            Buka keranjang pesanan, isi nama penerima, alamat/kecamatan di Malang, dan catatan tambahan bila ada.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-espresso/10 shadow-card relative">
+          <div class="w-9 h-9 rounded-full bg-emerald-600 text-white font-bold text-sm flex items-center justify-center mb-4">3</div>
+          <h3 class="font-bold text-cocoa text-lg mb-2">Kirim ke WhatsApp</h3>
+          <p class="text-sm text-espresso/75 leading-relaxed">
+            Klik tombol <strong>Kirim Order via WhatsApp</strong>. Pesanan otomatis tersusun rapi & admin kami segera merespons.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-cocoa text-oat pt-14 pb-24 sm:pb-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-oat/15">
+        <div>
+          <h3 class="font-serif text-2xl font-bold mb-2">Kopi Umma Malang</h3>
+          <p class="text-caramel text-sm font-medium mb-3">Your Daily Drinks • 100% Homemade</p>
+          <p class="text-oat/70 text-sm leading-relaxed">
+            Bismillah, menghadirkan minuman rumahan segar untuk menemani aktivitas harianmu di Malang.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-caramel mb-3">Informasi</h4>
+          <ul class="space-y-2 text-sm text-oat/80">
+            <li>📍 Lokasi: Malang, Jawa Timur</li>
+            <li>🕒 Jam Operasional: Setiap hari, 07.00 – 22.00 WIB</li>
+            <li>📸 Instagram: <a href="https://instagram.com/umma.kopi" target="_blank" rel="noopener noreferrer" class="underline hover:text-caramel transition">@umma.kopi</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col items-start md:items-end justify-between">
+          <div class="md:text-right">
+            <h4 class="font-bold text-sm uppercase tracking-wider text-caramel mb-3">Siap Pesan?</h4>
+            <button
+              onclick="openDirectWA()"
+              class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-5 py-3 rounded-full text-sm shadow-sm transition"
+            >
+              <span>Order Now! (Fast Response)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs text-oat/50">
+        &copy; <span id="year"></span> Kopi Umma Malang. Freshly made by order with love 🤎
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING CART BUTTON ==================== -->
+  <button
+    id="floating-cart-btn"
+    onclick="toggleCart(true)"
+    class="fixed bottom-5 right-5 z-30 flex items-center gap-3 bg-espresso hover:bg-cocoa text-oat px-5 py-3.5 rounded-full shadow-xl transition transform hover:scale-105 border border-oat/15"
+  >
+    <div class="relative">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+      </svg>
+      <span id="float-cart-count" class="absolute -top-2 -right-2 bg-berry text-cocoa text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+    </div>
+    <div class="text-left leading-tight">
+      <span class="block text-[10px] text-oat/75 uppercase tracking-wider font-semibold">Keranjang</span>
+      <span id="float-cart-total" class="block text-sm font-bold">Rp 0</span>
+    </div>
+  </button>
+
+  <!-- ==================== CART DRAWER / MODAL ==================== -->
+  <div id="cart-overlay" class="fixed inset-0 z-50 hidden">
+    <!-- Backdrop -->
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-cocoa/50 backdrop-blur-xs"></div>
+
+    <!-- Drawer Panel -->
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-oat shadow-2xl flex flex-col animate-slide-in">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 bg-white border-b border-espresso/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif font-bold text-xl text-cocoa">Keranjang Pesanan</h3>
+          <p class="text-xs text-espresso/70">Kopi Umma Malang</p>
+        </div>
+        <button
+          onclick="toggleCart(false)"
+          class="w-9 h-9 rounded-full bg-cream hover:bg-espresso/10 flex items-center justify-center text-cocoa transition"
+          aria-label="Tutup keranjang"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body (Scrollable) -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- Empty State -->
+        <div id="cart-empty" class="text-center py-10">
+          <div class="text-5xl mb-3">☕</div>
+          <p class="font-bold text-cocoa mb-1">Keranjang masih kosong</p>
+          <p class="text-sm text-espresso/70 mb-4">Yuk pilih minuman favoritmu dari Kopi Umma Malang!</p>
+          <button
+            onclick="toggleCart(false)"
+            class="px-5 py-2 rounded-full bg-espresso text-oat text-sm font-semibold hover:bg-cocoa transition"
+          >
+            Lihat Menu
+          </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items" class="space-y-3 hidden"></div>
+
+        <!-- Checkout Form -->
+        <div id="cart-form" class="hidden pt-4 border-t border-espresso/10 space-y-3.5">
+          <h4 class="font-bold text-sm text-cocoa">Detail Pengantaran</h4>
+
+          <div>
+            <label for="cust-name" class="block text-xs font-semibold text-espresso mb-1">Nama Lengkap *</label>
+            <input
+              id="cust-name"
+              type="text"
+              placeholder="Contoh: Aisyah"
+              class="w-full rounded-xl bg-white border border-espresso/15 px-3.5 py-2.5 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-caramel"
+            />
+          </div>
+
+          <div>
+            <label for="cust-area" class="block text-xs font-semibold text-espresso mb-1">Alamat / Area di Malang *</label>
+            <textarea
+              id="cust-area"
+              rows="2"
+              placeholder="Contoh: Jl. Soekarno Hatta No. 12, Lowokwaru, Malang"
+              class="w-full rounded-xl bg-white border border-espresso/15 px-3.5 py-2.5 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-caramel"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="cust-note" class="block text-xs font-semibold text-espresso mb-1">Catatan Tambahan (Opsional)</label>
+            <input
+              id="cust-note"
+              type="text"
+              placeholder="Contoh: Es sedikit, kirim jam 1 siang"
+              class="w-full rounded-xl bg-white border border-espresso/15 px-3.5 py-2.5 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-caramel"
+            />
+          </div>
+
+          <div id="form-error" class="hidden text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
+            Mohon lengkapi Nama dan Alamat / Area di Malang terlebih dahulu.
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div id="cart-footer" class="hidden p-5 bg-white border-t border-espresso/10 space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-espresso/75 font-medium">Subtotal</span>
+          <span id="cart-subtotal" class="font-bold text-lg text-cocoa">Rp 0</span>
+        </div>
+        <p class="text-[11px] text-espresso/60">
+          *Ongkir menyesuaikan jarak di area Malang (diinfokan admin di WhatsApp).
+        </p>
+        <button
+          onclick="sendOrderToWA()"
+          class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-full shadow-sm transition"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.94 11.94 0 005.83 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.52-8.41zM12.07 21.84h-.01a9.89 9.89 0 01-5.04-1.38l-.36-.21-3.7.97.99-3.61-.23-.37a9.86 9.86 0 01-1.51-5.27c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.9 7c0 5.45-4.44 9.86-9.92 9.86z"/>
+          </svg>
+          <span>Kirim Order via WhatsApp</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-cocoa text-oat text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300"
+  >
+    Item ditambahkan ke keranjang!
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Ganti nomor WhatsApp di bawah dengan nomor admin asli (format internasional tanpa +)
+    const WA_NUMBER = '6285785025949';
+
+    // Data Menu Kopi Umma Malang (Silakan sesuaikan harga di bawah sesuai kebutuhan)
+    const MENU_ITEMS = [
+      {
+        id: 'tt-ori',
+        name: 'Thai Tea',
+        category: 'Thai Tea',
+        price: 13000, // Placeholder harga - silakan ubah
+        badge: 'Best Seller',
+        emoji: '🧋🧡',
+        bg: 'from-[#D97736] to-[#9E4A1B]',
+        desc: 'Seduhan daun teh Thailand autentik yang wangi, manis pas, dan creamy.',
+      },
+      {
+        id: 'kp-signature',
+        name: 'Kopi Signature Umma',
+        category: 'Kopi',
+        price: 15000, // Placeholder harga - silakan ubah
+        badge: 'Signature',
+        emoji: '☕🤎',
+        bg: 'from-[#7A503C] to-[#4A2C2A]',
+        desc: 'Kopi andalan umma yang beda dengan khas rempah rahasia.',
+      },
+      {
+        id: 'sk-ori',
+        name: 'Susu Kurma Ori',
+        category: 'Susu Kurma',
+        price: 15000, // Placeholder harga - silakan ubah
+        badge: 'Favorit',
+        emoji: '🌴🥛',
+        bg: 'from-[#C69C6D] to-[#8C6239]',
+        desc: 'Susu segar berpadu dengan manis alami kurma pilihan tanpa tambahan gula.',
+      },
+      {
+        id: 'sk-cokelat',
+        name: 'Susu Kurma Cokelat',
+        category: 'Susu Kurma',
+        price: 16000, // Placeholder harga - silakan ubah
+        badge: 'New',
+        emoji: '🍫🌴',
+        bg: 'from-[#5B3A29] to-[#3B2418]',
+        desc: 'Perpaduan kurma asli, susu creamy, dan cokelat kaya rasa yang lembut.',
+      },
+      {
+        id: 'kp-fruity-americano',
+        name: 'Fruity Americano',
+        category: 'Kopi',
+        price: 16000, // Placeholder harga - silakan ubah
+        badge: 'Segar',
+        emoji: '🍓☕',
+        bg: 'from-[#B66A4A] to-[#5E3023]',
+        desc: 'Americano segar dengan sentuhan buah yang ringan, wangi, dan menyegarkan.',
+      },
+    ];
+
+    const SUGAR_OPTIONS = ['Normal', 'Less Sugar', 'No Sugar'];
+
+    let activeCategory = 'Semua';
+    let cart = [];
+
+    // Format Rupiah
+    function formatRp(num) {
+      return 'Rp ' + Number(num).toLocaleString('id-ID');
+    }
+
+    // Render Menu Grid
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const filtered = activeCategory === 'Semua'
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter(item => item.category === activeCategory);
+
+      grid.innerHTML = filtered.map(item => {
+        const isMilkshake = item.category === 'Milkshake';
+        const badgeStyle = isMilkshake
+          ? 'bg-berry text-cocoa'
+          : 'bg-caramel text-cocoa';
+
+        return `
+          <article class="bg-white rounded-3xl overflow-hidden border border-espresso/10 shadow-card flex flex-col justify-between transition hover:-translate-y-1 hover:shadow-soft">
+            <div>
+              <!-- Card Visual Header -->
+              <div class="relative h-36 bg-gradient-to-br ${item.bg} flex items-center justify-center">
+                <span class="text-5xl drop-shadow-md select-none">${item.emoji}</span>
+                ${item.badge ? `
+                  <span class="absolute top-3 left-3 ${badgeStyle} text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+                    ${item.badge}
+                  </span>
+                ` : ''}
+                <span class="absolute top-3 right-3 bg-white/90 text-cocoa text-[10px] font-bold px-2.5 py-1 rounded-full">
+                  ${item.category}
+                </span>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5">
+                <h3 class="font-bold text-lg text-cocoa leading-snug mb-1.5">${item.name}</h3>
+                <p class="text-xs sm:text-sm text-espresso/75 leading-relaxed mb-4">
+                  ${item.desc}
+                </p>
+
+                <!-- Sugar Level Selector -->
+                <div class="mb-1">
+                  <label for="sugar-${item.id}" class="block text-[11px] font-semibold text-espresso/70 uppercase tracking-wider mb-1">
+                    Level Gula
+                  </label>
+                  <select
+                    id="sugar-${item.id}"
+                    class="w-full text-xs sm:text-sm font-medium bg-oat border border-espresso/15 rounded-xl px-3 py-2 text-cocoa focus:outline-none focus:ring-2 focus:ring-caramel"
+                  >
+                    ${SUGAR_OPTIONS.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-3">
+              <div>
+                <span class="block text-[10px] uppercase tracking-wider text-espresso/60 font-semibold">Harga</span>
+                <span class="font-bold text-lg text-cocoa">${formatRp(item.price)}</span>
+              </div>
+              <button
+                onclick="addToCart('${item.id}')"
+                class="inline-flex items-center gap-1.5 bg-espresso hover:bg-cocoa text-oat text-sm font-semibold px-4 py-2.5 rounded-full shadow-sm transition active:scale-95"
+              >
+                <span>+ Tambah</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Filter Category Buttons
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-cat');
+
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          const isActive = b.getAttribute('data-cat') === activeCategory;
+          b.classList.remove('bg-espresso', 'text-oat', 'border-espresso');
+          if (b.getAttribute('data-cat') === 'Milkshake') {
+            b.classList.add('bg-berrySoft', 'text-cocoa', 'border-berry/50');
+          } else {
+            b.classList.add('bg-oat', 'text-espresso', 'border-espresso/15');
+          }
+          if (isActive) {
+            b.classList.remove('bg-oat', 'text-espresso', 'border-espresso/15', 'bg-berrySoft', 'text-cocoa', 'border-berry/50');
+            b.classList.add('bg-espresso', 'text-oat', 'border-espresso');
+          }
+        });
+
+        renderMenu();
+      });
+    });
+
+    // Add to Cart
+    function addToCart(itemId) {
+      const product = MENU_ITEMS.find(m => m.id === itemId);
+      if (!product) return;
+
+      const sugarSelect = document.getElementById(`sugar-${itemId}`);
+      const sugar = sugarSelect ? sugarSelect.value : 'Normal';
+      const cartKey = `${itemId}__${sugar}`;
+
+      const existing = cart.find(c => c.key === cartKey);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key: cartKey,
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          sugar,
+          emoji: product.emoji,
+          qty: 1,
+        });
+      }
+
+      updateCartUI();
+      showToast(`${product.name} (${sugar}) ditambahkan!`);
+    }
+
+    // Change Item Quantity
+    function updateQty(key, delta) {
+      const idx = cart.findIndex(c => c.key === key);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    // Update Cart UI
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById('nav-cart-badge').textContent = totalQty;
+      document.getElementById('float-cart-count').textContent = totalQty;
+      document.getElementById('float-cart-total').textContent = formatRp(subtotal);
+      document.getElementById('cart-subtotal').textContent = formatRp(subtotal);
+
+      const emptyEl = document.getElementById('cart-empty');
+      const itemsEl = document.getElementById('cart-items');
+      const formEl = document.getElementById('cart-form');
+      const footerEl = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        emptyEl.classList.remove('hidden');
+        itemsEl.classList.add('hidden');
+        formEl.classList.add('hidden');
+        footerEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      itemsEl.classList.remove('hidden');
+      formEl.classList.remove('hidden');
+      footerEl.classList.remove('hidden');
+
+      itemsEl.innerHTML = cart.map(item => `
+        <div class="bg-white rounded-2xl p-3.5 border border-espresso/10 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-cream flex items-center justify-center text-xl shrink-0">
+              ${item.emoji}
+            </div>
+            <div class="min-w-0">
+              <p class="font-bold text-sm text-cocoa truncate">${item.name}</p>
+              <p class="text-[11px] text-espresso/70">Gula: ${item.sugar}</p>
+              <p class="text-xs font-semibold text-caramel mt-0.5">${formatRp(item.price * item.qty)}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              onclick="updateQty('${item.key}', -1)"
+              class="w-7 h-7 rounded-full bg-cream hover:bg-espresso/15 text-cocoa font-bold flex items-center justify-center transition"
+              aria-label="Kurangi jumlah"
+            >−</button>
+            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+            <button
+              onclick="updateQty('${item.key}', 1)"
+              class="w-7 h-7 rounded-full bg-espresso hover:bg-cocoa text-oat font-bold flex items-center justify-center transition"
+              aria-label="Tambah jumlah"
+            >+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Toggle Cart Drawer
+    function toggleCart(open) {
+      const overlay = document.getElementById('cart-overlay');
+      if (open) {
+        overlay.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      } else {
+        overlay.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    // Send Order to WhatsApp
+    function sendOrderToWA() {
+      const nameInput = document.getElementById('cust-name').value.trim();
+      const areaInput = document.getElementById('cust-area').value.trim();
+      const noteInput = document.getElementById('cust-note').value.trim();
+      const errorBox = document.getElementById('form-error');
+
+      if (!nameInput || !areaInput) {
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      errorBox.classList.add('hidden');
+
+      const lines = cart.map((item, idx) =>
+        `${idx + 1}. ${item.name} (${item.sugar}) x${item.qty} = ${formatRp(item.price * item.qty)}`
+      );
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      let message = `Halo Kopi Umma Malang 🤎\nSaya mau pesan:\n\n`;
+      message += lines.join('\n');
+      message += `\n\nSubtotal: *${formatRp(subtotal)}*`;
+      message += `\n\nNama: ${nameInput}`;
+      message += `\nAlamat/Area: ${areaInput}`;
+      if (noteInput) {
+        message += `\nCatatan: ${noteInput}`;
+      }
+      message += `\n\nMohon info total + ongkir ya. Terima kasih!`;
+
+      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Direct WA Button (Hero / Footer)
+    function openDirectWA() {
+      const text = 'Halo Kopi Umma Malang 🤎, saya mau tanya menu & cara order area Malang.';
+      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Toast notification helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    // Init
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
+```
